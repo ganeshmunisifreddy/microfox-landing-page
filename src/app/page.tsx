@@ -1,8 +1,13 @@
 import styles from './page.module.css';
 import LaunchImage from '../../public/launch.svg';
 import Image from 'next/image';
+import { connection } from 'next/server';
 
-export default function Home() {
+export default async function Home() {
+  // Opt out of static prerendering so the date is computed per request, not at build time.
+  await connection();
+  const now = new Date();
+
   return (
     <main className={styles.main}>
       <div className={styles.container}>
@@ -22,7 +27,7 @@ export default function Home() {
         </div>
       </div>
       <div className={styles.footer}>
-        &copy; {new Date().getFullYear()} - MicroFox Technologies
+        &copy; {now.getFullYear()} - MicroFox Technologies
       </div>
     </main>
   );
