@@ -25,14 +25,19 @@ function str(form: FormData, key: string): string {
   return typeof v === 'string' ? v : '';
 }
 
-export function validateEnquiry(form: FormData, now: number): ValidationResult {
-  const values: EnquiryValues = {
+/** The five visible fields exactly as submitted, for re-filling the form. */
+export function readValues(form: FormData): EnquiryValues {
+  return {
     name: str(form, 'name'),
     email: str(form, 'email'),
     company: str(form, 'company'),
     service: str(form, 'service'),
     message: str(form, 'message'),
   };
+}
+
+export function validateEnquiry(form: FormData, now: number): ValidationResult {
+  const values = readValues(form);
 
   const startedAt = Number(str(form, 'startedAt') || NaN);
   if (str(form, 'website').trim() !== '' || !Number.isFinite(startedAt) || now - startedAt < MIN_FILL_MS) {

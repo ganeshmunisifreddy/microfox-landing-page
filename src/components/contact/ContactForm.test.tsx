@@ -63,9 +63,52 @@ describe('ContactForm', () => {
   });
 
   it('disables submit while pending', async () => {
-    const action = vi.fn<Action>(() => new Promise<ContactState>(() => {}));
+    // Settle the action afterwards: React entangles later actions with a still-pending one.
+    let settle: (s: ContactState) => void = () => {};
+    const action = vi.fn<Action>(() => new Promise<ContactState>((resolve) => (settle = resolve)));
     await submitWith(action);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Sending…' })).toBeDisabled());
     expect(action).toHaveBeenCalledTimes(1);
+    settle({ status: 'success', name: 'Jane', email: 'jane@acme.com' });
+    await screen.findByText(/Thanks, Jane/);
+  });
+
+  it('keeps values and shows the error when the request itself fails', async () => {
+    const user = userEvent.setup();
+    render(<ContactForm startedAt={0} action={vi.fn<Action>().mockRejectedValue(new Error('network'))} />);
+    await user.type(screen.getByLabelText(/^Company/), 'Acme');
+    await user.type(screen.getByLabelText(/^Message/), 'We need a customer portal for our partners.');
+    await user.click(screen.getByRole('button', { name: 'Send message' }));
+    expect(await screen.findByText(/Couldn't send your message/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Company/)).toHaveValue('Acme');
+    expect(screen.getByLabelText(/^Message/)).toHaveValue('We need a customer portal for our partners.');
+  });
+
+  it('announces results in a live region that stays mounted', async () => {
+    const user = userEvent.setup();
+    render(<ContactForm startedAt={0} action={vi.fn<Action>().mockResolvedValue({ status: 'error', values: VALUES })} />);
+    const region = screen.getByRole('status');
+    expect(region).toHaveAttribute('aria-live', 'polite');
+    await user.click(screen.getByRole('button', { name: 'Send message' }));
+    await screen.findByText(/Couldn't send your message/);
+    expect(screen.getByRole('status')).toBe(region);
+    expect(region).toHaveTextContent(/Couldn't send your message/);
+  });
+
+  it('moves focus to the first invalid field', async () => {
+    await submitWith(
+      vi.fn<Action>().mockResolvedValue({
+        status: 'invalid',
+        errors: { email: 'Please enter a valid email address.', message: 'Please add a few more details (at least 20 characters).' },
+        values: VALUES,
+      }),
+    );
+    await waitFor(() => expect(screen.getByLabelText(/^Work email/)).toHaveFocus());
+  });
+
+  it('moves focus to the result message after success or error', async () => {
+    await submitWith(vi.fn<Action>().mockResolvedValue({ status: 'success', name: 'Jane', email: 'jane@acme.com' }));
+    const msg = await screen.findByText(/Thanks, Jane/);
+    await waitFor(() => expect(msg).toHaveFocus());
   });
 });

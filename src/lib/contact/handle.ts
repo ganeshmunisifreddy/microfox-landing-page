@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import type { ContactConfig } from './config';
 import { buildEnquiryEmail } from './email';
 import type { ContactState } from './types';
-import { validateEnquiry } from './validate';
+import { readValues, validateEnquiry } from './validate';
 
 export type SendFn = (
   cfg: ContactConfig,
@@ -33,10 +33,11 @@ export async function handleEnquiry(
   const result = validateEnquiry(form, deps.now);
 
   if (result.kind === 'spam') {
-    // Look successful so bots get no signal; nothing is sent.
-    const name = String(form.get('name') ?? '').trim();
-    const email = String(form.get('email') ?? '').trim();
-    return { status: 'success', name, email };
+    // Look successful so bots get no signal; nothing is sent. Logged so a misjudged
+    // real enquiry can still be recovered from the server logs.
+    const values = readValues(form);
+    console.warn('[contact] Enquiry dropped as spam:', values);
+    return { status: 'success', name: values.name.trim(), email: values.email.trim() };
   }
   if (result.kind === 'invalid') return { status: 'invalid', errors: result.errors, values: result.values };
 

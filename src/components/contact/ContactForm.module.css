@@ -189,3 +189,16 @@
     transform: none;
   }
 }
+
+.wrap {
+  display: grid;
+  gap: 18px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status [tabindex='-1']:focus {
+  outline: none;
+}

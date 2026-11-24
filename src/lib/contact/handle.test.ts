@@ -43,6 +43,13 @@ describe('handleEnquiry', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it('logs dropped spam so a misjudged enquiry is recoverable', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await handleEnquiry(fd({ website: 'x' }), { config: CONFIG, send: vi.fn<SendFn>(), now: NOW });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('dropped as spam'), expect.objectContaining({ email: 'jane@acme.com' }));
+    warn.mockRestore();
+  });
+
   it('returns invalid without sending', async () => {
     const send = vi.fn<SendFn>();
     const state = await handleEnquiry(fd({ email: 'nope' }), { config: CONFIG, send, now: NOW });
