@@ -32,7 +32,7 @@
   min-height: 48px;
   padding: 12px 14px;
   background: var(--ink);
-  border: 1px solid #2c303b;
+  border: 1px solid #5f6470;
   border-radius: 0;
   font-size: 1rem;
   color: var(--text);
@@ -50,7 +50,7 @@
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-color: #3d4250;
+  border-color: #767b88;
 }
 
 .field input:focus-visible,

@@ -28,7 +28,7 @@ export default function OpengraphImage() {
             <span>{hero.headingLead}</span>
             <span style={{ color: '#FE9D02' }}>{hero.headingEmphasis}</span>
           </div>
-          <div style={{ fontSize: 26, color: '#A9ADB8' }}>microfox.co · Bengaluru, India</div>
+          <div style={{ fontSize: 26, color: '#A9ADB8' }}>microfox.co · Bangalore, India</div>
         </div>
         <svg width={420} height={371} viewBox={`0 0 ${FOX_VIEWBOX.width} ${FOX_VIEWBOX.height}`}>
           {facets.map((f) => (

@@ -24,6 +24,12 @@ describe('page sections', () => {
     expect(screen.getByRole('img', { name: 'Microfox faceted fox' })).toBeInTheDocument();
   });
 
+  it('hero keeps the cursor hint out of the accessibility tree', () => {
+    render(<Hero />);
+    const hint = screen.getByText('light follows your cursor');
+    expect(hint).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('services lists five rows plus the something-else row linking to contact', () => {
     render(<Services />);
     const list = screen.getByRole('list');

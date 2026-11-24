@@ -16,6 +16,14 @@ describe('Contact', () => {
     expect(container.querySelector('#contact')).not.toBeNull();
   });
 
+  it('fallback shows the email and reply promise once each', () => {
+    vi.mocked(getContactConfig).mockReturnValue(null);
+    render(<Contact startedAt={0} />);
+    expect(screen.getAllByRole('link', { name: 'contact@microfox.co' })).toHaveLength(1);
+    expect(screen.getAllByText('We reply within one business day.')).toHaveLength(1);
+    expect(screen.getByText('Bangalore, India')).toBeInTheDocument();
+  });
+
   it('renders the form when Resend is configured', () => {
     vi.mocked(getContactConfig).mockReturnValue({ apiKey: 'k', from: 'f', to: 't' });
     const { container } = render(<Contact startedAt={0} />);

@@ -14,12 +14,14 @@ export function Contact({ startedAt }: { startedAt: number }) {
           <h2 id="contact-heading">{contactCopy.heading}</h2>
           <p className={styles.promise}>{contactCopy.replyPromise}</p>
           <dl className={styles.details}>
-            <div>
-              <dt>Email</dt>
-              <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </dd>
-            </div>
+            {configured && (
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </dd>
+              </div>
+            )}
             <div>
               <dt>Office</dt>
               <dd>{site.city}</dd>
@@ -35,7 +37,6 @@ export function Contact({ startedAt }: { startedAt: number }) {
               <a href={`mailto:${site.email}`} className={styles.fallbackLink}>
                 {site.email}
               </a>
-              <p className={styles.fallbackNote}>{contactCopy.replyPromise}</p>
             </div>
           )}
         </div>

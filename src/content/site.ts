@@ -9,7 +9,7 @@ export const site = {
   cin: 'U58200TS2024PTC182485',
   officeAddress:
     '3rd Floor, Evolve Work Studio, Raj Pinnacle, Plot no. 7F, behind RXDX Hospital, Doddanakundi Industrial Area 2, EPIP Zone, Brookefield, Bengaluru, Karnataka 560048',
-  city: 'Bengaluru, India',
+  city: 'Bangalore, India',
 } as const;
 
 export const nav = [
@@ -29,7 +29,7 @@ export const hero = {
 export const proof = [
   { label: 'Our own product', value: 'Hapo, in production' },
   { label: 'Trusted by', value: 'Village Delivery' },
-  { label: 'Based in', value: 'Bangalore, India' },
+  { label: 'Based in', value: site.city },
 ] as const;
 
 export type Service = { id: string; name: string; description: string; tag?: string };
@@ -99,6 +99,7 @@ export const techLine = 'React · Next.js · React Native · Node.js · Python �
 
 export const contactCopy = {
   heading: 'Tell us about your project.',
+  // UNCONFIRMED (spec §9): Microfox has not yet confirmed this promise.
   replyPromise: 'We reply within one business day.',
   privacy: 'We only use your details to reply to your enquiry.',
   fallback: 'Email us at',

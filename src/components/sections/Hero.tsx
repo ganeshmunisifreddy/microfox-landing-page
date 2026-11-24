@@ -28,7 +28,12 @@ export function Hero() {
           ))}
         </dl>
       </div>
-      <FacetedFox label="Microfox faceted fox" interactive className={styles.fox} />
+      <div className={styles.foxCol}>
+        <FacetedFox label="Microfox faceted fox" interactive className={styles.fox} />
+        <p className={styles.hint} aria-hidden="true">
+          light follows your cursor
+        </p>
+      </div>
     </section>
   );
 }
