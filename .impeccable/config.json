@@ -1,0 +1,91 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      ".superpowers/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction.html"
+        ],
+        "createdAt": "2026-11-24T05:48:34.345Z",
+        "reason": "Claude: throwaway scaled-down brainstorming thumbnail, not shipped UI; contrast/size will be checked on the real build"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction.html"
+        ],
+        "createdAt": "2026-11-24T05:48:34.365Z",
+        "reason": "Claude: throwaway scaled-down brainstorming thumbnail, not shipped UI; contrast/size will be checked on the real build"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction.html"
+        ],
+        "createdAt": "2026-11-24T05:48:34.387Z",
+        "reason": "Claude: throwaway scaled-down brainstorming thumbnail, not shipped UI; contrast/size will be checked on the real build"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction.html"
+        ],
+        "createdAt": "2026-11-24T05:48:42.737Z",
+        "reason": "Claude: flagged text is short uppercase eyebrow labels (e.g. 'Software engineering · Bangalore') in a throwaway mockup, not body passages"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction-v2.html"
+        ],
+        "createdAt": "2026-11-24T05:50:15.084Z",
+        "reason": "Claude: throwaway brainstorming mockup; flagged greys are cool greys on near-black (#b4bac8 on #0b0d12, ~10:1) and short eyebrow labels"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction-v2.html"
+        ],
+        "createdAt": "2026-11-24T05:50:15.107Z",
+        "reason": "Claude: throwaway brainstorming mockup; flagged greys are cool greys on near-black (#b4bac8 on #0b0d12, ~10:1) and short eyebrow labels"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction-v2.html"
+        ],
+        "createdAt": "2026-11-24T05:50:15.127Z",
+        "reason": "Claude: throwaway brainstorming mockup; flagged greys are cool greys on near-black (#b4bac8 on #0b0d12, ~10:1) and short eyebrow labels"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction-v2.html"
+        ],
+        "createdAt": "2026-11-24T05:50:15.147Z",
+        "reason": "Claude: throwaway brainstorming mockup; flagged greys are cool greys on near-black (#b4bac8 on #0b0d12, ~10:1) and short eyebrow labels"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/2351-1795499274/content/visual-direction-v2.html"
+        ],
+        "createdAt": "2026-11-24T05:50:24.119Z",
+        "reason": "Claude: flagged rule is the 40px display headline (.p-title, line-height 1.15), intentional for large headings; body copy uses 1.55"
+      }
+    ]
+  }
+}
