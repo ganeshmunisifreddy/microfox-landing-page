@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T12:00:00Z",
+  "title": "Design System: Microfox Technologies",
+  "extensions": {
+    "colorMeta": {
+      "fox": { "role": "primary", "displayName": "Fox Orange", "canonical": "#ff6701", "tonalRamp": ["#220c04", "#6e2604", "#a53a02", "#d64e00", "#ff6701", "#fe9d02", "#ffc070", "#ffd696"] },
+      "amber": { "role": "primary", "displayName": "Amber", "canonical": "#fe9d02", "tonalRamp": ["#2a1a00", "#553300", "#8a5300", "#c27600", "#fe9d02", "#ffb944", "#ffd38a", "#ffecc8"] },
+      "on-fox": { "role": "primary", "displayName": "On-Fox Brown", "canonical": "#140800", "tonalRamp": ["#140800", "#2a1406", "#43220c", "#5e3315", "#7d4720", "#a0612f", "#c88a5a", "#ecc9a8"] },
+      "ember-shadow": { "role": "secondary", "displayName": "Facet Shadow", "canonical": "#220c04", "tonalRamp": ["#220c04", "#6e2604", "#d64e00", "#ff6701", "#fe9d02", "#ffd696", "#ffe6bf", "#fff4e3"] },
+      "ember-deep": { "role": "secondary", "displayName": "Facet Deep Brown", "canonical": "#6e2604", "tonalRamp": ["#220c04", "#6e2604", "#d64e00", "#ff6701", "#fe9d02", "#ffd696", "#ffe6bf", "#fff4e3"] },
+      "ember-burnt": { "role": "secondary", "displayName": "Facet Burnt Orange", "canonical": "#d64e00", "tonalRamp": ["#220c04", "#6e2604", "#d64e00", "#ff6701", "#fe9d02", "#ffd696", "#ffe6bf", "#fff4e3"] },
+      "highlight-pale": { "role": "secondary", "displayName": "Facet Highlight", "canonical": "#ffd696", "tonalRamp": ["#220c04", "#6e2604", "#d64e00", "#ff6701", "#fe9d02", "#ffd696", "#ffe6bf", "#fff4e3"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0b0c10", "tonalRamp": ["#0b0c10", "#121419", "#1b1e25", "#2a2d36", "#3d414c", "#5f6470", "#a9adb8", "#f4f2ee"] },
+      "ink-raised": { "role": "neutral", "displayName": "Raised Ink", "canonical": "#121419", "tonalRamp": ["#0b0c10", "#121419", "#1b1e25", "#2a2d36", "#3d414c", "#5f6470", "#a9adb8", "#f4f2ee"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "#f4f2ee", "tonalRamp": ["#2b2a28", "#4a4845", "#6b6964", "#8e8b86", "#b1aea8", "#d2cfca", "#e6e4df", "#f4f2ee"] },
+      "slate-muted": { "role": "neutral", "displayName": "Muted Slate", "canonical": "#a9adb8", "tonalRamp": ["#1b1e25", "#2a2d36", "#3d414c", "#5f6470", "#7d8290", "#a9adb8", "#cfd2d9", "#eceef2"] },
+      "slate-quiet": { "role": "neutral", "displayName": "Quiet Slate", "canonical": "#7d8290", "tonalRamp": ["#1b1e25", "#2a2d36", "#3d414c", "#5f6470", "#7d8290", "#a9adb8", "#cfd2d9", "#eceef2"] },
+      "field-stroke": { "role": "neutral", "displayName": "Field Stroke", "canonical": "#5f6470", "tonalRamp": ["#1b1e25", "#2a2d36", "#3d414c", "#5f6470", "#767b88", "#a9adb8", "#cfd2d9", "#eceef2"] },
+      "field-stroke-hover": { "role": "neutral", "displayName": "Field Stroke Hover", "canonical": "#767b88", "tonalRamp": ["#1b1e25", "#2a2d36", "#3d414c", "#5f6470", "#767b88", "#a9adb8", "#cfd2d9", "#eceef2"] },
+      "shard-off": { "role": "neutral", "displayName": "Unlit Shard", "canonical": "#2a2d36", "tonalRamp": ["#0b0c10", "#121419", "#1b1e25", "#2a2d36", "#3d414c", "#5f6470", "#a9adb8", "#f4f2ee"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(244 242 238 / 0.08)" },
+      "hairline-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "rgb(244 242 238 / 0.16)" },
+      "error-stroke": { "role": "error", "displayName": "Error Coral", "canonical": "#ff8a65", "tonalRamp": ["#2e0f06", "#5c1f0c", "#8f3418", "#c4502c", "#ff8a65", "#ffab91", "#ffcdbc", "#ffebe4"] },
+      "error-text": { "role": "error", "displayName": "Error Coral Pale", "canonical": "#ffab91", "tonalRamp": ["#2e0f06", "#5c1f0c", "#8f3418", "#c4502c", "#ff8a65", "#ffab91", "#ffcdbc", "#ffebe4"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero H1 only; closing phrase in amber." },
+      "headline": { "displayName": "Headline", "purpose": "Every section H2." },
+      "title": { "displayName": "Title", "purpose": "Process step names." },
+      "title-index": { "displayName": "Title Index", "purpose": "Service names in hairline index rows; half-sharp SHRP 60." },
+      "lede": { "displayName": "Lede", "purpose": "Hero lede in muted slate, max 30em." },
+      "body-large": { "displayName": "Body Large", "purpose": "Section intros and Hapo copy in muted slate." },
+      "body": { "displayName": "Body", "purpose": "Default reading text, SHRP 0." },
+      "label": { "displayName": "Label", "purpose": "Form labels, step numbers, footer column heads." },
+      "fine": { "displayName": "Fine", "purpose": "Service tag and privacy note." }
+    },
+    "shadows": [
+      { "name": "focus-inset", "value": "inset 0 0 0 2px #f4f2ee", "purpose": "Focus ring inside clip-pathed buttons and submit." },
+      { "name": "focus-field", "value": "0 0 0 1px #fe9d02", "purpose": "Doubles the amber stroke on a focused field." },
+      { "name": "fox-spill", "value": "radial-gradient(closest-side, rgb(255 103 1 / 0.2), transparent 70%) with filter: blur(20px)", "purpose": "Warm light cast beneath the faceted fox only; drifts with the pointer." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Shared easing for every transition." },
+      { "name": "hover-fast", "value": "200ms", "purpose": "Link color and field border changes." },
+      { "name": "hover-standard", "value": "250ms", "purpose": "Button fill, lift (-2px) and arrow slide (3px)." },
+      { "name": "hover-index", "value": "300-400ms", "purpose": "Index row name color (300ms) and shard rotate (400ms)." },
+      { "name": "fox-light-smoothing", "value": "0.08 per frame", "purpose": "Pointer-following facet light; fixed on touch and reduced motion." },
+      { "name": "fox-spill-drift", "value": "600ms", "purpose": "Light spill translation under the fox." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "900px", "purpose": "Grids collapse to one column, gutter 20px, section padding 80px, nav 68px, nav links hidden, hero fox first." },
+      { "name": "form-stack", "value": "700px", "purpose": "Two-up form rows stack." }
+    ],
+    "cuts": [
+      { "name": "cut-sm", "value": "9px", "purpose": "Small buttons." },
+      { "name": "cut-md", "value": "12px", "purpose": "Buttons and submit." },
+      { "name": "cut-slab", "value": "24px", "purpose": "Contact fallback slab." },
+      { "name": "cut-panel", "value": "28px", "purpose": "Hapo slab (20px under 900px)." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Fox-orange cut-corner action; one per view region.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Start a project<svg class=\"ds-btn-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn { --cut: 12px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 14px 26px; font-family: Geologica, system-ui, sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); transition: transform .25s cubic-bezier(0.16,1,0.3,1), background-color .25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary { background: #ff6701; color: #140800; } .ds-btn-primary:hover { background: #fe9d02; transform: translateY(-2px); } .ds-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #f4f2ee; } .ds-btn-arrow { width: 16px; height: 16px; transition: transform .25s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover .ds-btn-arrow { transform: translateX(3px); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside a primary; translucent bone fill, same silhouette.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">See what we build</a>",
+      "css": ".ds-btn-ghost { --cut: 12px; display: inline-flex; align-items: center; min-height: 48px; padding: 14px 26px; font-family: Geologica, system-ui, sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; background: rgb(244 242 238 / 0.06); color: #f4f2ee; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); transition: background-color .25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { background: rgb(244 242 238 / 0.12); } .ds-btn-ghost:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #f4f2ee; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square ink field with field-stroke border; amber on focus, coral on error.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Your name</label><input id=\"ds-name\" type=\"text\"></div>",
+      "css": ".ds-field { display: grid; gap: 8px; font-family: Geologica, system-ui, sans-serif; color: #f4f2ee; background: #121419; padding: 16px; } .ds-field label { font-size: .875rem; font-weight: 600; } .ds-field input { min-height: 48px; padding: 12px 14px; background: #0b0c10; border: 1px solid #5f6470; border-radius: 0; font: inherit; font-size: 1rem; color: #f4f2ee; transition: border-color .2s cubic-bezier(0.16,1,0.3,1), box-shadow .2s cubic-bezier(0.16,1,0.3,1); } .ds-field input:hover { border-color: #767b88; } .ds-field input:focus-visible { outline: none; border-color: #fe9d02; box-shadow: 0 0 0 1px #fe9d02; } .ds-field input[aria-invalid='true'] { border-color: #ff8a65; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky translucent ink bar with wordmark, muted links and a small primary button.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-word\">MICROFOX</span><nav class=\"ds-nav-links\"><a href=\"#\">Services</a><a href=\"#\">Hapo</a><a href=\"#\">How we work</a><a class=\"ds-nav-cta\" href=\"#\">Contact us</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 76px; padding: 0 40px; background: rgb(11 12 16 / 0.82); backdrop-filter: blur(12px); border-bottom: 1px solid rgb(244 242 238 / 0.08); font-family: Geologica, system-ui, sans-serif; color: #f4f2ee; } .ds-nav-word { font-weight: 600; font-size: 1.0625rem; letter-spacing: .18em; } .ds-nav-links { display: flex; align-items: center; gap: 32px; font-size: .9375rem; } .ds-nav-links a { color: #a9adb8; text-decoration: none; padding-block: 10px; transition: color .2s cubic-bezier(0.16,1,0.3,1); } .ds-nav-links a:hover { color: #f4f2ee; } .ds-nav-links .ds-nav-cta { --cut: 9px; min-height: 40px; padding: 10px 18px; font-size: .875rem; font-weight: 600; background: #ff6701; color: #140800; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); } .ds-nav-links .ds-nav-cta:hover { background: #fe9d02; color: #140800; }"
+    },
+    {
+      "name": "Index Row",
+      "kind": "custom",
+      "description": "Hairline-ruled service row with an unlit shard that lights and flips on hover; replaces cards.",
+      "html": "<ul class=\"ds-index\"><li class=\"ds-row\"><span class=\"ds-shard\"></span><h3 class=\"ds-row-name\">SaaS product engineering<span class=\"ds-row-tag\">the same playbook we run on Hapo</span></h3><p class=\"ds-row-desc\">Idea to MVP to scale, built to be run, not just delivered.</p></li><li class=\"ds-row\"><span class=\"ds-shard\"></span><h3 class=\"ds-row-name\">Mobile apps</h3><p class=\"ds-row-desc\">iOS and Android with React Native, from one codebase.</p></li></ul>",
+      "css": ".ds-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(244 242 238 / 0.08); font-family: Geologica, system-ui, sans-serif; background: #0b0c10; color: #f4f2ee; } .ds-row { display: grid; grid-template-columns: 28px minmax(0,1.1fr) minmax(0,1fr); gap: 20px; align-items: baseline; padding-block: 28px; border-bottom: 1px solid rgb(244 242 238 / 0.08); } .ds-shard { width: 16px; height: 16px; align-self: center; background: #2a2d36; clip-path: polygon(0 0, 100% 0, 50% 100%); transition: background-color .3s cubic-bezier(0.16,1,0.3,1), transform .4s cubic-bezier(0.16,1,0.3,1); } .ds-row-name { margin: 0; font-size: 1.875rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; font-variation-settings: 'SHRP' 60; transition: color .3s cubic-bezier(0.16,1,0.3,1); } .ds-row-tag { display: block; margin-top: 6px; font-size: .8125rem; font-weight: 500; letter-spacing: 0; color: #ff6701; } .ds-row-desc { margin: 0; color: #a9adb8; line-height: 1.5; } .ds-row:hover .ds-shard { background: #ff6701; transform: rotate(180deg); } .ds-row:hover .ds-row-name { color: #fe9d02; }"
+    },
+    {
+      "name": "Process Step",
+      "kind": "custom",
+      "description": "Step hanging off a continuous strong hairline, marked by an orange shard.",
+      "html": "<div class=\"ds-step\"><span class=\"ds-step-num\">01</span><h3>Discover</h3><p>A free call to understand the problem, scope and budget.</p></div>",
+      "css": ".ds-step { position: relative; padding: 36px 28px 0 0; border-top: 1px solid rgb(244 242 238 / 0.16); font-family: Geologica, system-ui, sans-serif; background: #0b0c10; color: #f4f2ee; max-width: 280px; } .ds-step::before { content: ''; position: absolute; top: -8px; left: 0; width: 16px; height: 16px; background: #ff6701; clip-path: polygon(0 0, 100% 0, 50% 100%); } .ds-step-num { display: block; font-size: .875rem; font-weight: 600; color: #fe9d02; font-variant-numeric: tabular-nums; } .ds-step h3 { margin: 10px 0 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; font-variation-settings: 'SHRP' 100; } .ds-step p { margin: 10px 0 0; color: #a9adb8; line-height: 1.55; }"
+    },
+    {
+      "name": "Cut-Corner Slab",
+      "kind": "card",
+      "refersTo": "slab-panel",
+      "description": "Raised ink panel with large folded corners; holds a lit object or the contact fallback, never repeated as a card grid.",
+      "html": "<div class=\"ds-slab\"><p>Email us at</p><a href=\"#\">contact@microfox.co</a></div>",
+      "css": ".ds-slab { --cut: 24px; padding: 40px; background: #121419; color: #a9adb8; font-family: Geologica, system-ui, sans-serif; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); } .ds-slab p { margin: 0; font-size: 1.125rem; } .ds-slab a { display: inline-block; margin-top: 8px; font-size: 2.25rem; font-weight: 700; letter-spacing: -.02em; color: #fe9d02; text-decoration: none; font-variation-settings: 'SHRP' 100; } .ds-slab a:hover { text-decoration: underline; text-underline-offset: 6px; } .ds-slab a:focus-visible { outline: 2px solid #fe9d02; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Faceted Fox",
+    "overview": "The brand's own geometry is the architecture. The fox mark's flat folded planes, separated by dark gaps, are lit warm out of a near-black ground, and every other surface borrows from that same vocabulary: corners are cut, never rounded; markers are small triangular shards; structure is drawn with hairlines rather than boxes. The palette is a single heat ramp (deep brown through fox orange and amber to a pale highlight) set against cool ink and bone.\n\nDensity is calm and editorial. Sections are separated by one hairline and generous vertical air; content sits on a wide two-column grid where a heavy headline anchors one side and a typographic index, a lit object, or a form occupies the other. There is exactly one authored motion moment, the hero fox whose facet lighting follows the pointer; everything else moves only on hover, in 200 to 300ms.\n\nThe system refuses the category default it was built against: a headline over a free-floating glow blob, followed by rows of equal icon cards.",
+    "keyCharacteristics": [
+      "Near-black ink ground with bone text; orange heat reserved for the fox, key emphasis and actions.",
+      "Geologica throughout, with the SHRP axis cranked to 100 on headings and left at 0 on reading text.",
+      "Cut-corner clip-path silhouettes on buttons and slabs, echoing the logo's folded planes.",
+      "Hairline dividers and typographic index rows in place of cards.",
+      "One lit, pointer-following fox; all other motion is short hover feedback."
+    ],
+    "rules": [
+      { "name": "The Heat Is Earned Rule", "body": "Orange and amber appear only on the fox, on key emphasis (one phrase per headline at most) and on actions or links. Body copy, surfaces and dividers stay in ink, bone and slate.", "section": "colors" },
+      { "name": "The One Ramp Rule", "body": "All warm color comes from the facet ramp. Don't introduce a second warm hue or a gradient that isn't a lit facet.", "section": "colors" },
+      { "name": "The Sharpness Ladder Rule", "body": "SHRP 100 for headings and display links, 60 for index names, 0 for anything read as prose. Sharpness rises with size and importance; never sharpen body text.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Headings, labels and buttons are sentence case at normal tracking. The wordmark (0.18em tracking) is the only letterspaced text.", "section": "typography" },
+      { "name": "The Only Light Is The Fox Rule", "body": "Surfaces never glow. Warm light exists only where the fox casts it.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep the ground ink and step to raised ink for a contained surface; never lighter.",
+      "**Do** cut corners with the two-corner clip-path, scaling the cut with the object (9, 12, 24, 28px).",
+      "**Do** set headings in Geologica at SHRP 100 and 750 to 800 weight, with tight negative tracking.",
+      "**Do** separate sections and rows with 8% bone hairlines rather than boxes or background changes.",
+      "**Do** put focus rings inside clip-pathed shapes (inset 2px bone), and amber outlines (2px, 3px offset) everywhere else.",
+      "**Do** keep hover motion to 200 to 300ms on the shared ease, and remove transforms under reduced motion.",
+      "**Do** light the fox from the facet ramp only, with its ink gaps intact."
+    ],
+    "donts": [
+      "**Don't** round corners on buttons, fields, slabs or panels; the shape language is cut, not curved.",
+      "**Don't** float a glow blob or gradient behind a headline; the only warm light is the spill cast by the fox.",
+      "**Don't** build rows of equal icon cards; list offerings as hairline index rows with shards.",
+      "**Don't** spend orange or amber on body copy, surfaces or dividers; more than one amber phrase per headline dilutes the emphasis.",
+      "**Don't** add drop shadows to surfaces.",
+      "**Don't** add a second authored animation; the fox is the one moment.",
+      "**Don't** use pure white text; bone is the lightest text color."
+    ]
+  }
+}

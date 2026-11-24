@@ -37,3 +37,7 @@ next-env.d.ts
 
 # brainstorming mockups
 .superpowers/
+
+# impeccable scratch (review captures, decision pages)
+.impeccable/review/
+.impeccable/questions/
