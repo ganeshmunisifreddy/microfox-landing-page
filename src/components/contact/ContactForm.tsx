@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useCallback, useEffect, useRef } from 'react';
+import { Component, Fragment, useActionState, useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { sendEnquiry } from '@/app/actions/contact';
 import { contactCopy, services, site, somethingElse } from '@/content/site';
 import type { ContactState, EnquiryField, EnquiryValues } from '@/lib/contact/types';
@@ -9,25 +9,64 @@ import styles from './ContactForm.module.css';
 
 type Action = (prev: ContactState, form: FormData) => Promise<ContactState>;
 type Props = { startedAt: number; action?: Action };
+type Snapshot = { current: EnquiryValues | null };
 
 const EMPTY: EnquiryValues = { name: '', email: '', company: '', service: '', message: '' };
-const INITIAL: ContactState = { status: 'idle' };
+const IDLE: ContactState = { status: 'idle' };
+
+/**
+ * The server action is handed to the form untouched so React can render a form that
+ * still submits with JavaScript off. A request that fails outright (dropped connection,
+ * timeout, stale deploy) rejects the action and is caught here instead: the form comes
+ * back in its error state with the text the visitor had typed.
+ */
+class RecoverOnFailure extends Component<
+  { snapshotRef: Snapshot; children: (initial: ContactState) => ReactNode },
+  { failed: boolean; recoveries: number }
+> {
+  state = { failed: false, recoveries: 0 };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.error('[contact] Enquiry request failed:', error);
+    this.setState((s) => ({ failed: false, recoveries: s.recoveries + 1 }));
+  }
+
+  render() {
+    const recovered = this.state.failed || this.state.recoveries > 0;
+    const initial: ContactState = recovered ? { status: 'error', values: this.props.snapshotRef.current ?? EMPTY } : IDLE;
+    return <Fragment key={this.state.recoveries}>{this.props.children(initial)}</Fragment>;
+  }
+}
 
 export function ContactForm({ startedAt, action }: Props) {
-  const submit = action ?? sendEnquiry;
-  // A dropped connection, timeout or stale deploy rejects the action; keep the visitor's
-  // text and show the error state instead of crashing to an error boundary.
-  const safeSubmit = useCallback<Action>(
-    async (prev, form) => {
-      try {
-        return await submit(prev, form);
-      } catch {
-        return { status: 'error', values: readValues(form) };
-      }
-    },
-    [submit],
+  const snapshotRef = useRef<EnquiryValues | null>(null);
+  return (
+    <RecoverOnFailure snapshotRef={snapshotRef}>
+      {(initial) => <ContactFormInner startedAt={startedAt} action={action ?? sendEnquiry} initial={initial} snapshotRef={snapshotRef} />}
+    </RecoverOnFailure>
   );
-  const [state, formAction, isPending] = useActionState(safeSubmit, INITIAL);
+}
+
+function ContactFormInner({
+  startedAt,
+  action,
+  initial,
+  snapshotRef,
+}: {
+  startedAt: number;
+  action: Action;
+  initial: ContactState;
+  snapshotRef: Snapshot;
+}) {
+  const [state, formAction, isPending] = useActionState(action, initial);
+  // Remember what was typed (JS only; doesn't stop the submit) in case the request fails.
+  const remember = (e: FormEvent<HTMLFormElement>) => {
+    snapshotRef.current = readValues(new FormData(e.currentTarget));
+  };
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const messageRef = useRef<HTMLParagraphElement>(null);
@@ -62,7 +101,7 @@ export function ContactForm({ startedAt, action }: Props) {
     <div ref={wrapRef} className={styles.wrap}>
       {state.status !== 'success' && (
         // Re-key on each returned state so the fields re-seed from the values the visitor typed.
-        <form key={JSON.stringify(values)} action={formAction} className={styles.form} noValidate>
+        <form key={JSON.stringify(values)} action={formAction} onSubmit={remember} className={styles.form} noValidate>
           <input type="hidden" name="startedAt" value={startedAt} />
           <div className={styles.trap} aria-hidden="true">
             <label>

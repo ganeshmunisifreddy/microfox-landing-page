@@ -4,6 +4,7 @@ import { cleanup } from '@testing-library/react';
 
 // jsdom has no matchMedia; default every query to "no match". Tests override per case.
 function installMatchMedia() {
+  if (typeof window === 'undefined') return; // server-render tests run in node
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
