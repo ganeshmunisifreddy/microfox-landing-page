@@ -16,7 +16,7 @@ The company website for Microfox Technologies Private Limited, a professional-se
 Microfox is a services team that also builds and runs its own SaaS, Hapo, so clients get product thinking, not just code. (Confirmed by the user, 2026-11-24.)
 
 ## Operating Context
-- Contact form messages go to contact@microfox.co, delivered by Resend.
+- Contact form messages go to contact@microfox.co, delivered by Brevo's transactional email API (the account that already sends for microfox.co).
 - Hapo will get its own website later. This site introduces Hapo and links to it; Hapo's sign-ups and pricing live on Hapo's site.
 
 ## Capabilities and Constraints

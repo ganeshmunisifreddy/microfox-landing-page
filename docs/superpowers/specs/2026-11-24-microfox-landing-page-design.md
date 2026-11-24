@@ -1,7 +1,7 @@
 # Microfox company website: design
 
 Date: 2026-11-24
-Status: draft for approval (builder-check answers folded in)
+Status: approved and built. **Amended 2026-11-24:** enquiry email moved from Resend to Brevo (see §7).
 Product context: `PRODUCT.md` (project root). Approved visual reference: `docs/superpowers/specs/assets/2026-11-24-faceted-fox-mockup.html` (open it in a browser; it is the bar for hero and services).
 
 ## 1. Intent
@@ -124,7 +124,10 @@ The approved mockup is the reference for hero and services; extend the same worl
 - States: idle → submitting (button disabled, "Sending…") → success (form replaced by "Thanks, {name}. We'll reply to {email} within one business day.") or error ("Couldn't send your message. Please email contact@microfox.co directly." with a mailto link; inputs kept).
 - Abuse limits: honeypot + reject submissions made <3s after render (timestamp in a hidden field) + message length caps. No CAPTCHA in this round.
 
-**Delivery (Resend)**
+**Delivery (Brevo; amended 2026-11-24, originally Resend)**
+- Microfox already sends mail for `microfox.co` through Brevo, so the form uses Brevo's transactional API (`POST https://api.brevo.com/v3/smtp/email`, plain `fetch` with a 10s timeout, no SDK) instead of adding a Resend account and DNS records. Env: `BREVO_API_KEY`, `CONTACT_FROM_EMAIL` (a Brevo-verified sender), optional `CONTACT_TO_EMAIL`. Where the original Resend text below names Resend, read Brevo.
+
+**Original delivery notes (Resend)**
 - `resend` npm package, server-only.
 - Env vars (Vercel + `.env.local`, never committed): `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (= `contact@microfox.co`), `CONTACT_FROM_EMAIL` (e.g. `Microfox Website <website@microfox.co>`).
 - Email: subject "New enquiry from {name} ({company})", `reply_to` = the visitor's email, plain-text body listing all fields + submitted-at time (IST). HTML escaping on all user input.

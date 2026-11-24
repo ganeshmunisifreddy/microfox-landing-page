@@ -4,14 +4,14 @@ import { getContactConfig } from './config';
 describe('getContactConfig', () => {
   it('returns null without api key or from', () => {
     expect(getContactConfig({})).toBeNull();
-    expect(getContactConfig({ RESEND_API_KEY: 're_123' })).toBeNull();
+    expect(getContactConfig({ BREVO_API_KEY: 'xkeysib-123' })).toBeNull();
     expect(getContactConfig({ CONTACT_FROM_EMAIL: 'Site <w@microfox.co>' })).toBeNull();
-    expect(getContactConfig({ RESEND_API_KEY: '  ', CONTACT_FROM_EMAIL: 'Site <w@microfox.co>' })).toBeNull();
+    expect(getContactConfig({ BREVO_API_KEY: '  ', CONTACT_FROM_EMAIL: 'Site <w@microfox.co>' })).toBeNull();
   });
 
   it('defaults to to contact@microfox.co', () => {
-    expect(getContactConfig({ RESEND_API_KEY: 're_123', CONTACT_FROM_EMAIL: 'Site <w@microfox.co>' })).toEqual({
-      apiKey: 're_123',
+    expect(getContactConfig({ BREVO_API_KEY: 'xkeysib-123', CONTACT_FROM_EMAIL: 'Site <w@microfox.co>' })).toEqual({
+      apiKey: 'xkeysib-123',
       from: 'Site <w@microfox.co>',
       to: 'contact@microfox.co',
     });
@@ -19,7 +19,7 @@ describe('getContactConfig', () => {
 
   it('uses CONTACT_TO_EMAIL when set', () => {
     const cfg = getContactConfig({
-      RESEND_API_KEY: 're_123',
+      BREVO_API_KEY: 'xkeysib-123',
       CONTACT_FROM_EMAIL: 'Site <w@microfox.co>',
       CONTACT_TO_EMAIL: 'sales@microfox.co',
     });

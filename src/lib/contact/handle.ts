@@ -1,4 +1,3 @@
-import { Resend } from 'resend';
 import type { ContactConfig } from './config';
 import { buildEnquiryEmail } from './email';
 import type { ContactState } from './types';
@@ -8,23 +7,6 @@ export type SendFn = (
   cfg: ContactConfig,
   mail: { subject: string; text: string; replyTo: string },
 ) => Promise<{ ok: boolean }>;
-
-export const resendSend: SendFn = async (cfg, mail) => {
-  try {
-    const { error } = await new Resend(cfg.apiKey).emails.send({
-      from: cfg.from,
-      to: cfg.to,
-      subject: mail.subject,
-      text: mail.text,
-      replyTo: mail.replyTo,
-    });
-    if (error) console.error('[contact] Resend rejected the enquiry email:', error);
-    return { ok: !error };
-  } catch (err) {
-    console.error('[contact] Resend request failed:', err);
-    return { ok: false };
-  }
-};
 
 export async function handleEnquiry(
   form: FormData,
@@ -43,7 +25,7 @@ export async function handleEnquiry(
 
   const { enquiry, values } = result;
   if (!deps.config) {
-    console.error('[contact] Resend is not configured; enquiry not delivered:', enquiry);
+    console.error('[contact] Email sending is not configured; enquiry not delivered:', enquiry);
     return { status: 'error', values };
   }
 

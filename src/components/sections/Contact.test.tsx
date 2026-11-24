@@ -24,7 +24,7 @@ describe('Contact', () => {
     expect(screen.getByText('Bangalore, India')).toBeInTheDocument();
   });
 
-  it('renders the form when Resend is configured', () => {
+  it('renders the form when email sending is configured', () => {
     vi.mocked(getContactConfig).mockReturnValue({ apiKey: 'k', from: 'f', to: 't' });
     const { container } = render(<Contact startedAt={0} />);
     expect(container.querySelector('form')).not.toBeNull();
