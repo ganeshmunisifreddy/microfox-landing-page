@@ -1,0 +1,64 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Translucent so the page shows through; blur keeps links legible over the fox. */
+  background: rgb(11 12 16 / 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.mark {
+  width: 30px;
+  height: 26px;
+}
+
+.word {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.18em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 10px;
+  transition: color 0.2s var(--ease);
+}
+
+.links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .links {
+    display: none;
+  }
+}

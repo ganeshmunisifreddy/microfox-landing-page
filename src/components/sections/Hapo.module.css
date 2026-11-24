@@ -1,0 +1,64 @@
+.section {
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  padding-block: var(--section-y);
+}
+
+.copy h2 {
+  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.copy p {
+  max-width: 34em;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.copy p + p {
+  margin-top: 14px;
+}
+
+.copy p:last-of-type {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cta {
+  margin-top: 28px;
+}
+
+/* A raised slab with the same cut corners as the buttons. */
+.panel {
+  --cut: 28px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  padding: 12%;
+  background: var(--ink-2);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+.fox {
+  max-width: 340px;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .panel {
+    --cut: 20px;
+  }
+}

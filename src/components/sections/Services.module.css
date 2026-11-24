@@ -1,0 +1,123 @@
+.section {
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: 64px;
+  padding-block: var(--section-y);
+}
+
+.intro h2 {
+  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.intro p {
+  margin-top: 20px;
+  max-width: 24em;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.index {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.shard {
+  width: 16px;
+  height: 16px;
+  align-self: center;
+  background: #2a2d36;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.name {
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-variation-settings: 'SHRP' 60;
+  transition: color 0.3s var(--ease);
+}
+
+.tag {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fox);
+}
+
+.desc {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.row:hover .shard {
+  background: var(--fox);
+  transform: rotate(180deg);
+}
+
+.row:hover .name {
+  color: var(--amber);
+}
+
+.otherLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.otherLink svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s var(--ease);
+}
+
+.otherLink:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .row {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px 14px;
+  }
+  .desc,
+  .otherLink {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shard,
+  .name,
+  .otherLink svg {
+    transition: none;
+  }
+}
