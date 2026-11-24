@@ -1,16 +1,68 @@
-* {
-  margin: 0;
+:root {
+  --ink: #0b0c10;
+  --ink-2: #121419;
+  --line: rgb(244 242 238 / 0.08);
+  --text: #f4f2ee;
+  --muted: #a9adb8;
+  --fox: #ff6701;
+  --amber: #fe9d02;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --maxw: 1320px;
+  --gutter: 40px;
+  --nav-h: 76px;
+  --section-y: 112px;
+  color-scheme: dark;
 }
 
-html,
+@media (max-width: 900px) {
+  :root {
+    --gutter: 20px;
+    --nav-h: 68px;
+    --section-y: 80px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  scrollbar-color: #2a2d36 var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  max-width: 100vw;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  font-variation-settings: 'SHRP' 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-body {
-  background-color: #75f3d2;
-  color: #252525;
+h1,
+h2,
+h3 {
+  font-variation-settings: 'SHRP' 100;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -18,20 +70,56 @@ a {
   text-decoration: none;
 }
 
-h2,
-h3,
-h4 {
-  margin: 16px;
+ul,
+ol {
+  list-style: none;
 }
 
-h2 {
-  font-size: 48px;
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-h3 {
-  font-size: 32px;
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
 }
 
-h4 {
-  font-size: 24px;
+::selection {
+  background: var(--fox);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d36;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
