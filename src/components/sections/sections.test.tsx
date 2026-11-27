@@ -45,6 +45,26 @@ describe('page sections', () => {
     expect(screen.queryByRole('link', { name: /visit hapo/i })).toBeNull();
   });
 
+  it('hapo introduces the product: logo, launch status, what it does and what it covers', () => {
+    render(<Hapo />);
+    expect(screen.getByRole('img', { name: 'Hapo' })).toBeInTheDocument();
+    expect(screen.getByText('Launching soon')).toBeInTheDocument();
+    expect(screen.getByText('Make it happen.')).toBeInTheDocument();
+    expect(screen.getByText(/runs orders, deliveries, stock and staff from one place/)).toBeInTheDocument();
+    const modules = screen.getByRole('list', { name: 'What Hapo covers' });
+    expect(within(modules).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Store app',
+      'Orders & payments',
+      'Deliveries & rider app',
+      'Warehouse & stock',
+      'Wholesale',
+      'Staff & attendance',
+    ]);
+    // The old placeholder copy is gone, and the Microfox fox no longer stands in for Hapo.
+    expect(screen.queryByText(/more about it soon/)).toBeNull();
+    expect(screen.queryByRole('img', { name: /faceted fox|built by Microfox/i })).toBeNull();
+  });
+
   it('how we work renders four ordered steps', () => {
     const { container } = render(<HowWeWork />);
     const ol = container.querySelector('ol')!;

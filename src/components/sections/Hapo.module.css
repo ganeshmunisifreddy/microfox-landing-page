@@ -10,6 +10,30 @@
   padding-block: var(--section-y);
 }
 
+/* Hapo's own colour (Persimmon), not the Microfox orange: this is its product, with its own brand. */
+.copy .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgb(244 81 30 / 0.14);
+  color: #ff8a5c;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.copy .badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4511e;
+}
+
 .copy h2 {
   font-size: clamp(2.125rem, 3.6vw, 3.25rem);
   font-weight: 750;
@@ -25,11 +49,31 @@
   color: var(--muted);
 }
 
-.copy p + p {
-  margin-top: 14px;
+.copy .lede {
+  color: var(--text);
 }
 
-.copy p:last-of-type {
+.modules {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 22px;
+  max-width: 34em;
+}
+
+.modules li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--ink-2);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.copy .proof {
+  margin-top: 14px;
   color: var(--text);
   font-weight: 600;
 }
@@ -38,19 +82,29 @@
   margin-top: 28px;
 }
 
-/* A raised slab with the same cut corners as the buttons. */
+/* A raised slab with the same cut corners as the buttons, holding Hapo's own logo. */
 .panel {
   --cut: 28px;
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 20px;
   aspect-ratio: 5 / 4;
   padding: 12%;
   background: var(--ink-2);
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
 
-.fox {
-  max-width: 340px;
+.logo {
+  width: min(100%, 300px);
+  height: auto;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 @media (max-width: 900px) {

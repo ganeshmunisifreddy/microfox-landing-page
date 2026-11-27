@@ -72,14 +72,27 @@ export const servicesIntro = {
   otherRow: { label: 'Something else?', action: 'Tell us what you need', href: '#contact' },
 } as const;
 
-export const hapo: { heading: string; body: string[]; url: string | null } = {
+// Hapo facts match hapo.in's own copy (meaning "Make it happen.", decided 2026-11-26; launching soon).
+export const hapo: {
+  badge: string;
+  heading: string;
+  lede: string;
+  modulesLabel: string;
+  modules: string[];
+  body: string;
+  proof: string;
+  tagline: string;
+  url: string | null;
+} = {
+  badge: 'Launching soon',
   heading: 'We build Hapo, our own SaaS.',
-  body: [
-    'Hapo is our SaaS product; more about it soon.',
-    'Running our own product in production is why we care about what clients care about: uptime, speed and shipping.',
-    'Village Delivery runs on Hapo.',
-  ],
-  // Set to Hapo's site URL once it exists; the "Visit Hapo" link appears automatically.
+  lede: 'Hapo runs orders, deliveries, stock and staff from one place, for delivery businesses in villages and small towns.',
+  modulesLabel: 'What Hapo covers',
+  modules: ['Store app', 'Orders & payments', 'Deliveries & rider app', 'Warehouse & stock', 'Wholesale', 'Staff & attendance'],
+  body: 'Running our own product in production is why we care about what clients care about: uptime, speed and shipping.',
+  proof: 'Village Delivery runs on Hapo.',
+  tagline: 'Make it happen.',
+  // Set to 'https://hapo.in' once that site is live; the "Visit Hapo" link appears automatically.
   url: null,
 };
 

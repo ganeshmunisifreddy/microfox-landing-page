@@ -17,11 +17,11 @@ Microfox is a services team that also builds and runs its own SaaS, Hapo, so cli
 
 ## Operating Context
 - Contact form messages go to contact@microfox.co, delivered by Brevo's transactional email API (the account that already sends for microfox.co).
-- Hapo will get its own website later. This site introduces Hapo and links to it; Hapo's sign-ups and pricing live on Hapo's site.
+- Hapo has its own website, hapo.in (built 2026-11-27 in the separate `hapo-landing-page` project; not live yet). This site introduces Hapo and will link to it once hapo.in is live (set `hapo.url` in `src/content/site.ts`); Hapo's sign-ups and pricing live on Hapo's site.
 
 ## Capabilities and Constraints
 - Services list is a placeholder the user will correct: custom web applications, mobile apps, SaaS product engineering, AI integration, cloud & DevOps.
-- The one-line description of Hapo is still undecided; use a neutral placeholder.
+- Hapo's description (decided 2026-11-26/27): "Make it happen." — it runs orders, deliveries, stock and staff from one place, for delivery businesses in villages and small towns. It is launching soon. Its brand is separate from Microfox's: Spark logo, Persimmon #F4511E.
 - Hapo was recently renamed from "Bizzz". Use only "Hapo" on the site (confirmed by the user, 2026-11-24).
 
 ## Brand Commitments
